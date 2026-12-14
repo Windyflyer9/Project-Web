@@ -2,6 +2,25 @@
 
 Project-Web helps small groups plan a one-way trip between selected Spanish and German cities. Enter an origin, a destination, a departure date and the number of adults. Compare flight and coach fares in euros with scheduled train journeys, then ask for a recommendation that explains the trade-offs. Every data source is free, needs no card and is used through its documented API, without scraping. Zaragoza → Munich is the first demo scenario to validate.
 
+## Run locally
+
+From the repository root, create a virtual environment with Python 3.13, install the dependencies and start the development server.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+In another terminal, check that the app is running.
+
+```sh
+curl -i http://127.0.0.1:8000/api/health
+```
+
+The endpoint returns HTTP 200 with the JSON body `{"status":"ok"}`. Open the interactive API documentation at <http://127.0.0.1:8000/docs>.
+
 > **Project design.** Features below describe the intended first version. Provider coverage, sample routes and deployment are verified during implementation.
 
 ## 1. What we will build
