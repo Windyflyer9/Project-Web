@@ -21,6 +21,12 @@ curl -i http://127.0.0.1:8000/api/health
 
 The endpoint returns HTTP 200 with the JSON body `{"status":"ok"}`. Open the interactive API documentation at <http://127.0.0.1:8000/docs>.
 
+Run the tests from the repository root with the virtual environment active.
+
+```sh
+python -m pytest
+```
+
 > **Project design.** Features below describe the intended first version. Provider coverage, sample routes and deployment are verified during implementation.
 
 ## 1. What we will build
