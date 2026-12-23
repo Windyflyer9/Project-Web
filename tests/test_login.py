@@ -83,7 +83,9 @@ def test_wrong_credentials_return_401_with_same_generic_message(
     response = client.post(LOGIN, json={"email": email, "password": password})
 
     assert response.status_code == 401
-    assert response.json() == {"detail": "Wrong email or password."}
+    assert response.json() == {
+        "error": {"code": "wrong_credentials", "message": "Wrong email or password."}
+    }
     assert "set-cookie" not in response.headers
 
 

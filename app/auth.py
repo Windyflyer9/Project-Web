@@ -5,10 +5,11 @@ from typing import Annotated
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
-from fastapi import Depends, HTTPException, Request, status
+from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from app.db import get_db
+from app.errors import NotLoggedInError
 from app.models import User
 
 # argon2-cffi defaults follow the RFC 9106 low-memory recommendation (Argon2id).
@@ -48,17 +49,14 @@ def end_session(request: Request) -> None:
     request.session.clear()
 
 
-NOT_LOGGED_IN = "Not logged in."
-
-
 def get_current_user(request: Request, db: Annotated[Session, Depends(get_db)]) -> User:
-    """Dependency: the logged-in user, or 401. Add `user: CurrentUser` to any route to protect it."""
+    """Dependency: the logged-in user, or 401 not_logged_in. Add `user: CurrentUser` to any route to protect it."""
     user_id = request.session.get(SESSION_USER_KEY)
     user = db.get(User, user_id) if isinstance(user_id, int) else None
     if user is None:
         # No session, a bad signature (already dropped by the middleware) or a deleted account.
         end_session(request)
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, NOT_LOGGED_IN)
+        raise NotLoggedInError
     return user
 
 

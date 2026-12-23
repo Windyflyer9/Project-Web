@@ -64,6 +64,9 @@ def test_existing_email_returns_409_whatever_the_case(client: TestClient) -> Non
     response = client.post(URL, json={"email": "ANA@Example.com", "password": "another password"})
 
     assert response.status_code == 409
+    assert response.json() == {
+        "error": {"code": "email_taken", "message": "An account with this email already exists."}
+    }
 
 
 @pytest.mark.parametrize("length", [8, 128])
@@ -94,6 +97,7 @@ def test_invalid_input_returns_422(client: TestClient, payload: dict[str, str]) 
     response = client.post(URL, json=payload)
 
     assert response.status_code == 422
+    assert response.json()["error"]["code"] == "validation_error"
 
 
 def test_422_response_does_not_echo_the_password(client: TestClient) -> None:
