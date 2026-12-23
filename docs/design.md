@@ -338,7 +338,8 @@ price_per_person = price_total_eur / adults
 | Name | Example / note |
 |---|---|
 | `DATABASE_URL` | `sqlite:///./dev.db` locally · Neon URL on Render |
-| `SECRET_KEY` | signs the session / token |
+| `SESSION_SECRET` | signs the session cookie |
+| `ENV` | `development` locally · `production` on Render |
 | `GROQ_API_KEY` | Groq free plan |
 | `GROQ_MODEL` | model id, chosen from Groq's current list |
 | `ORS_API_KEY` | openrouteservice |

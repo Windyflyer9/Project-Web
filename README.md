@@ -10,8 +10,11 @@ From the repository root, create a virtual environment with Python 3.13, install
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+cp .env.example .env
 uvicorn app.main:app --reload
 ```
+
+Before starting the server, fill in `.env`. Set `DATABASE_URL` to `sqlite:///./dev.db` and `SESSION_SECRET` to a long random string. Leave `ENV` empty or set it to `development`. The app stops with a message naming any required variable that is missing. All configuration comes from environment variables; `.env` is ignored by git.
 
 In another terminal, check that the app is running.
 
