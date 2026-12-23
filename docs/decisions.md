@@ -21,6 +21,7 @@ For the report and the defence. Back to [README](../README.md) · Tests: [valida
 | 13 | **Two price levels: "from" and exact**; the cheapest mark only on a confirmed day | Show "from" prices as if they were final | A "from" fare is for one seat and can be old; for groups the order of two days can flip |
 | 14 | **Build order:** cheapest door-to-door option first, then the price-per-day strip, then what the tests allow | Build the full calendar from the start | Every later step reuses the first; we always have something working |
 | 15 | Origin airports **ranked by Ryanair service**, no limit on arrival airports for flights | Rank by airport size; fixed limit at both ends | Size pushes out small low-cost airports (Girona, Reus); arrival airports cost no extra call |
+| 16 | **Signed session cookie** (Starlette `SessionMiddleware`, `itsdangerous`, signed with `SESSION_SECRET`; HttpOnly, SameSite=Lax, Secure in production, 14 days) holding only the user id | Sessions table in the database (cookie holds a random session id) · bearer token in JS | No extra table, migration or DB query per request; works with `fetch` streaming and keeps the token out of JavaScript. Trade-off: a stolen cookie stays valid until it expires and logout cannot revoke it server-side; changing `SESSION_SECRET` logs everyone out. Move to a sessions table if we need "log out everywhere" |
 
 ## Open decisions
 
@@ -30,4 +31,3 @@ For the report and the defence. Back to [README](../README.md) · Tests: [valida
 | How many days we confirm automatically | 2, 3 or more | V5 | Open (default 3) |
 | One-way only or also return trips | One-way (simpler) · return (a grid of outbound × return days) | Team | Open (lean: one-way first, return in the future) |
 | Price per person or total by default | Per person · total · remember the user's choice | Team | Open (both are always available with a switch) |
-| Session mechanism | HttpOnly session cookie · bearer token | Team (we reuse P2) | Open (lean: HttpOnly cookie, simpler with `fetch` streaming and no token in JS) |

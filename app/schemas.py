@@ -17,6 +17,13 @@ class RegisterRequest(BaseModel):
     password: Password
 
 
+class LoginRequest(BaseModel):
+    # Deliberately loose: any wrong credential gets the same 401, never a 422 hint.
+    email: Annotated[str, Field(max_length=254, examples=["ana@example.com"])]
+    # The upper bound stops very long inputs from being hashed.
+    password: Annotated[str, Field(max_length=128, repr=False, examples=["correct horse battery"])]
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

@@ -276,7 +276,7 @@ Implemented with exception handlers for `HTTPException`, `RequestValidationError
 - `date_from` ≥ today, `date_to` ≥ `date_from`, window ≤ 7 days.
 - `adults` 1–6 · `radius_km` 0–400 (applies to both ends) · `max_budget_eur` 1–5 000 (compared with the **total**) · location ids must exist and be cities.
 
-**Authentication:** we reuse the P2 mechanism (to confirm in the group: HttpOnly session cookie vs. bearer token). Passwords are hashed with **Argon2** (`argon2-cffi`), never stored or logged in clear.
+**Authentication:** a signed session cookie holding the user id (HttpOnly, SameSite=Lax, Secure in production); see decision 16 in [decisions.md](decisions.md). Passwords are hashed with **Argon2** (`argon2-cffi`), never stored or logged in clear.
 
 ---
 
