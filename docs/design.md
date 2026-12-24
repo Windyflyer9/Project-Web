@@ -434,7 +434,7 @@ class ProviderError(Exception): ...
 
 ## 9. Deployment
 
-- **Render** free web service, start command `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`; env vars set in the Render dashboard.
+- **Render** free web service configured in the dashboard, start command `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"`; `DATABASE_URL` set in the Render dashboard only. Steps in [deploy.md](deploy.md).
 - **Neon** free PostgreSQL; schema with Alembic; seed scripts run once from a laptop against the Neon URL.
 - Render sleeps after 15 min: before the defence we open `/api/health` and run the demo searches to warm the cache.
 
