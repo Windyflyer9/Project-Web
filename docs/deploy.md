@@ -9,6 +9,7 @@ The app runs as a free **Render** web service with a free **Neon** PostgreSQL da
 | | Value |
 |---|---|
 | Neon project | `project-web`, Postgres 17, AWS Europe Central 1 (Frankfurt), branch `production`, database `neondb`, direct connection (no pooling) |
+| Public URL | <https://project-web-ansc.onrender.com> · health check: <https://project-web-ansc.onrender.com/api/health> |
 | Render service | `project-web`, Web Service, Python 3, Frankfurt, Free |
 | Branch deployed | `main`, auto-deploy on every merge (temporarily `feat/auth-pages` until the auth PRs are merged) |
 
