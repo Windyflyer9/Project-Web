@@ -23,7 +23,7 @@ In another terminal, check that the app is running.
 curl -i http://127.0.0.1:8000/api/health
 ```
 
-The endpoint returns HTTP 200 with the JSON body `{"status":"ok"}`. Open the interactive API documentation at <http://127.0.0.1:8000/docs>.
+The endpoint returns HTTP 200 with the JSON body `{"status":"ok"}`. Open the interactive API documentation at <http://127.0.0.1:8000/docs>. To use the app in the browser, create an account at <http://127.0.0.1:8000/register> or log in at <http://127.0.0.1:8000/login>; both take you to the protected start page at <http://127.0.0.1:8000/>.
 
 Run the tests from the repository root with the virtual environment active.
 

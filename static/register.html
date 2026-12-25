@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account · Project-Web</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script type="module" src="/static/js/register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Project-Web</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="card">
+      <h1>Create an account</h1>
+
+      <div id="form-alert" class="alert" aria-live="polite"></div>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
+                 required aria-describedby="email-error">
+          <p id="email-error" class="field-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password"
+                 minlength="8" maxlength="128" required aria-describedby="password-hint password-error">
+          <p id="password-hint" class="hint">8 to 128 characters.</p>
+          <p id="password-error" class="field-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password"
+                 maxlength="128" required aria-describedby="confirm-error">
+          <p id="confirm-error" class="field-error"></p>
+        </div>
+
+        <button type="submit">Create account</button>
+      </form>
+
+      <p class="switch-page">Already have an account? <a id="login-link" href="/login">Log in</a></p>
+    </div>
+  </main>
+</body>
+</html>

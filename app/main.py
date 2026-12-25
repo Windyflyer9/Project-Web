@@ -1,14 +1,12 @@
-from pathlib import Path
-
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import Settings, get_settings
 from app.errors import register_error_handlers
-from app.routers import auth, health
+from app.routers import auth, health, pages
+from app.routers.pages import STATIC_DIR
 
-STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
 SESSION_COOKIE = "session"
 SESSION_MAX_AGE = 14 * 24 * 60 * 60  # 14 days, in seconds
 
@@ -29,6 +27,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     app.include_router(health.router, prefix="/api")
     app.include_router(auth.router, prefix="/api")
+    app.include_router(pages.router)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     return app
 
