@@ -39,6 +39,10 @@ TEST_POSTGRES_URL=postgresql://postgres:test@localhost:55432/postgres python -m 
 docker stop pg-test
 ```
 
+## Deploy
+
+The app runs at <https://project-web-ansc.onrender.com> on Render, with a Neon PostgreSQL database. Every merge into `main` deploys automatically. [docs/deploy.md](docs/deploy.md) lists the current settings and how to set both up from scratch.
+
 > **Project design.** Features below describe the intended first version. Provider coverage, sample routes and deployment are verified during implementation.
 
 ## 1. What we will build
