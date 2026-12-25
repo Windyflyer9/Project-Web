@@ -31,6 +31,14 @@ Run the tests from the repository root with the virtual environment active.
 python -m pytest
 ```
 
+The database tests run on SQLite by default. To also run them on PostgreSQL, start a throwaway container and point `TEST_POSTGRES_URL` at it. The tests create and drop the tables in that database.
+
+```sh
+docker run -d --rm --name pg-test -e POSTGRES_PASSWORD=test -p 55432:5432 postgres:17
+TEST_POSTGRES_URL=postgresql://postgres:test@localhost:55432/postgres python -m pytest
+docker stop pg-test
+```
+
 > **Project design.** Features below describe the intended first version. Provider coverage, sample routes and deployment are verified during implementation.
 
 ## 1. What we will build
