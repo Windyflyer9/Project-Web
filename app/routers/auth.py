@@ -5,7 +5,15 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.auth import burn_verify_time, end_session, hash_password, start_session, verify_password
+from app.auth import (
+    NOT_LOGGED_IN,
+    CurrentUser,
+    burn_verify_time,
+    end_session,
+    hash_password,
+    start_session,
+    verify_password,
+)
 from app.db import get_db
 from app.models import User
 from app.schemas import LoginRequest, RegisterRequest, UserOut
@@ -76,3 +84,13 @@ def logout(request: Request) -> Response:
     # Idempotent: logging out without a session is also a 204.
     end_session(request)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get(
+    "/me",
+    response_model=UserOut,
+    summary="The logged-in user",
+    responses={status.HTTP_401_UNAUTHORIZED: {"description": NOT_LOGGED_IN}},
+)
+def me(user: CurrentUser) -> User:
+    return user

@@ -218,7 +218,7 @@ Base path `/api`. JSON in and out (except the streaming endpoint). Documentation
 |---|---|---|---|---|---|
 | POST | `/api/auth/register` | — | Create account | 201 | 409 email exists · 422 |
 | POST | `/api/auth/login` | — | Log in, set session | 200 | 401 |
-| POST | `/api/auth/logout` | ✓ | End session | 204 | 401 |
+| POST | `/api/auth/logout` | — | End session (idempotent: also 204 without a session) | 204 | — |
 | GET | `/api/auth/me` | ✓ | Current user | 200 | 401 |
 | GET | `/api/locations?q=mun&limit=10` | ✓ | Autocomplete cities | 200 | 422 |
 | POST | `/api/searches` | ✓ | Create a search, run the planner and the providers | 201 | 422 · 502 if **all** providers failed |
