@@ -235,7 +235,7 @@ Base path `/api`. JSON in and out (except the streaming endpoint). Documentation
 { "error": { "code": "search_not_found", "message": "Search not found." } }
 ```
 
-Implemented with exception handlers for `HTTPException`, `RequestValidationError` (422) and our own `ProviderError` / `ModelError`.
+Implemented in `app/errors.py` with exception handlers for `HTTPException` (including 404/405 for unknown routes), `RequestValidationError` (422, code `validation_error`, the message names each field), our own `AppError` base class and any unhandled exception (500, code `internal_error`, details only in the server log). Expected errors subclass `AppError` with a fixed status, code and message; `ProviderError` / `ModelError` will too. Codes so far: `email_taken` (409), `wrong_credentials` (401), `not_logged_in` (401), `validation_error` (422), `not_found` (404), `method_not_allowed` (405), `internal_error` (500).
 
 **Shape of the price-per-day strip in the response** (illustrative numbers):
 

@@ -13,7 +13,7 @@ LOGOUT = "/api/auth/logout"
 ME = "/api/auth/me"
 EMAIL = "ana@example.com"
 PASSWORD = "correct horse battery"
-NOT_LOGGED_IN = {"detail": "Not logged in."}
+NOT_LOGGED_IN = {"error": {"code": "not_logged_in", "message": "Not logged in."}}
 
 
 @pytest.fixture
