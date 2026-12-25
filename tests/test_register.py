@@ -1,6 +1,4 @@
 import logging
-from collections.abc import Iterator
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -8,8 +6,6 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.auth import verify_password
-from app.db import Base, create_db_engine, get_db
-from app.main import app
 from app.models import User
 
 URL = "/api/auth/register"
@@ -29,25 +25,6 @@ def email_of_length(n: int) -> str:
     email = f"{local}@{'.'.join(labels)}{tld}"
     assert len(email) == n
     return email
-
-
-@pytest.fixture
-def db_session_factory(tmp_path: Path) -> Iterator[sessionmaker[Session]]:
-    engine = create_db_engine(f"sqlite:///{tmp_path / 'test.db'}")
-    Base.metadata.create_all(engine)
-    yield sessionmaker(bind=engine, expire_on_commit=False)
-    engine.dispose()
-
-
-@pytest.fixture
-def client(db_session_factory: sessionmaker[Session]) -> Iterator[TestClient]:
-    def override_get_db() -> Iterator[Session]:
-        with db_session_factory() as db:
-            yield db
-
-    app.dependency_overrides[get_db] = override_get_db
-    yield TestClient(app)
-    app.dependency_overrides.clear()
 
 
 def test_register_returns_201_with_public_user_data(client: TestClient) -> None:
