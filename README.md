@@ -11,10 +11,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
+alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-Before starting the server, fill in `.env`. Set `DATABASE_URL` to `sqlite:///./dev.db` and `SESSION_SECRET` to a long random string. Leave `ENV` empty or set it to `development`. The app stops with a message naming any required variable that is missing. All configuration comes from environment variables; `.env` is ignored by git.
+Before starting the server, fill in `.env`. Set `DATABASE_URL` to `sqlite:///./dev.db` and `SESSION_SECRET` to a long random string. Leave `ENV` empty or set it to `development`. The app stops with a message naming any required variable that is missing. `alembic upgrade head` creates or updates the database schema from the same `DATABASE_URL`; run it again after pulling new migrations. Create a new migration after changing `app/models.py` with `alembic revision --autogenerate -m "describe the change"`. All configuration comes from environment variables; `.env` is ignored by git.
 
 In another terminal, check that the app is running.
 
