@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from itsdangerous import TimestampSigner
 
 from app import auth as auth_module
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.db import get_db
 from app.main import SESSION_COOKIE, create_app
 
@@ -47,7 +47,7 @@ def test_login_returns_200_and_sets_signed_session_cookie(
     assert "secure" not in flags  # development: plain http://localhost must work
     # Signed with SESSION_SECRET: the signature verifies with it.
     value = cookie.split(";")[0].split("=", 1)[1]
-    TimestampSigner("test-secret").unsign(value)
+    TimestampSigner(get_settings().session_secret).unsign(value)
 
 
 def test_login_email_is_case_insensitive(client: TestClient, registered: dict) -> None:
