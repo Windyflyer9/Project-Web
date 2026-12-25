@@ -41,7 +41,11 @@ export async function api(path, { method = "GET", body } = {}) {
 /** Where to go after login: ?next=/path if it is a same-site path, otherwise "/". */
 export function nextPath() {
   const next = new URLSearchParams(window.location.search).get("next");
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  if (!next) return "/";
+  // Resolve the URL and compare origins: startsWith("/") alone lets "/\evil.com" through,
+  // because browsers treat "/\" like "//" (another site).
+  const url = new URL(next, window.location.origin);
+  return url.origin === window.location.origin ? url.pathname + url.search + url.hash : "/";
 }
 
 /**
