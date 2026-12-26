@@ -80,7 +80,8 @@ It returns HTTP 200 with `{"status":"ok"}` over HTTPS. Then open `/register` in 
 
 ## Good to know
 
-- **Free plan sleeps** after 15 minutes without traffic; the first request then takes about a minute. Before a demo, open `/api/health` to wake it.
+- **Free plan sleeps** after 15 minutes without traffic; the first request then takes about a minute. Before a demo, open `/api/health` to wake it. An uptime monitor can check `/api/health` with `GET` or `HEAD`.
+- **Security headers** (`app/security.py`): every response sends `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` and a `Content-Security-Policy` (only anti-framing on `/docs`); `Strict-Transport-Security` is sent only with `ENV=production`.
 - **Changing `SESSION_SECRET`** logs everyone out (all session cookies become invalid).
 - **Neon free plan** suspends the database when idle; the first query after that takes a moment longer. `pool_pre_ping` in `app/db.py` replaces connections the database has closed.
 - **Running a migration by hand** against Neon from a laptop: `DATABASE_URL='<neon url>' alembic upgrade head`. Do not save the URL in files that could be shared.
