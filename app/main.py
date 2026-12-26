@@ -6,6 +6,7 @@ from app.config import Settings, get_settings
 from app.errors import register_error_handlers
 from app.routers import auth, health, pages
 from app.routers.pages import STATIC_DIR
+from app.security import SecurityHeadersMiddleware
 
 SESSION_COOKIE = "session"
 SESSION_MAX_AGE = 14 * 24 * 60 * 60  # 14 days, in seconds
@@ -23,6 +24,7 @@ def create_app(settings: Settings) -> FastAPI:
         same_site="lax",
         https_only=settings.env == "production",
     )
+    app.add_middleware(SecurityHeadersMiddleware, hsts=settings.env == "production")
     register_error_handlers(app)
 
     app.include_router(health.router, prefix="/api")
